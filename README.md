@@ -185,4 +185,3 @@ Arbeitsdateien schliesst `.gitignore` aus.
 - Das Zuschauerfenster verwendet die Spielertexte des Clients (etwa «Verloren»); eine eigene Rollenanzeige fehlt.
 - Der Konsolenclient `src/play.py` kann keine Revanche verlangen; das geht nur im grafischen Client.
 - Die Verbindung ist unverschlüsseltes TCP ohne Anmeldung; gedacht für das lokale Netz.
-- Geprüft ist das Spiel lokal über `127.0.0.1`; ein Lauf über zwei getrennte Rechner ist nicht nachgewiesen.
