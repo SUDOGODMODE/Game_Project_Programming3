@@ -37,6 +37,7 @@ class ShipEffects:
             key = (ship.get("type"), cells)
             sunk = bool(cells) and set(cells).issubset(ship.get("hits", ()))
             current[key] = sunk
+            # Nur wenn das Schiff zuvor noch schwamm, startet für dieses Versenken ein Effekt.
             if sunk and key in self._previous and not self._previous[key] and self.enabled():
                 self._bursts.append((cells, time.monotonic()))
         self._previous = current

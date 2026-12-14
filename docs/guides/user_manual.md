@@ -1,15 +1,12 @@
 # Schiffe versenken bedienen
 
-Server und zwei Fenster wie in der [Startanleitung](setup.md) öffnen. Der
-Server vergibt die Plätze A und B; der Name ist eine Anzeige, kein eigener
-Spielzugschlüssel. Der erste Spieler wartet auf den zweiten.
+Server und zwei Spielfenster wie in der [Startanleitung](setup.md) öffnen.
+Die Reihenfolge beim Verbinden bestimmt die Plätze A und B. Der erste
+Spieler wartet auf den zweiten.
 
-Beide Fenster dürfen auf demselben Gerät oder auf getrennten Geräten laufen.
-Lokal startest du Server und zwei Clients in drei Terminals mit `127.0.0.1`;
-dafür brauchst du nach der Einrichtung keine weitere Infrastruktur. Beim
-Ausprobieren wechselst du zwischen beiden Fenstern. Zwei Personen an einem
-gemeinsamen Bildschirm müssen die private Flottenansicht des anderen
-respektieren; getrennte Geräte vermeiden dieses Mitlesen am selben Bildschirm.
+Auf einem Gerät laufen Server und beide Clients in drei Terminals. Die
+Clients verbinden sich mit `127.0.0.1`. Auf einem zweiten Gerät verwendet
+der Client die IPv4-Adresse des Serverrechners.
 
 ## Flotte setzen
 
@@ -64,7 +61,18 @@ und wiederholte Zustandsmeldungen spielen die Animation nicht nochmals ab.
 Mit „Sprengungseffekte“ kannst du sie ausschalten und laufende Bilder sofort
 beenden. Beim erneuten Einschalten werden vergangene Verluste nicht nachgeholt.
 
-## Beenden und neu beginnen
+## Revanche und Zuschauer
+
+Nach dem Spielende können beide Spieler «Revanche» drücken. Sobald beide
+zugestimmt haben, setzt der Server die Bretter für die nächste Partie zurück.
+Beide Spieler platzieren ihre Flotten erneut. Den ersten Zug macht die Person,
+die in der vorherigen Partie als Zweite am Zug war. Der Punktestand bleibt erhalten.
+
+Sind beide Spielerplätze belegt, sehen weitere Clients als Zuschauer die
+Schüsse und den Punktestand. Die Flotten bleiben verdeckt. Der Server lehnt
+Schuss- und Revancheanfragen von Zuschauern ab.
+
+## Verbindung beenden
 
 Das Fenster mit dem Fensterkreuz schliessen. Der Gegner wird informiert,
 und die bisherige Partie wird zurückgesetzt. Er bleibt mit dem Server

@@ -29,6 +29,7 @@ def board_symbols(state: dict) -> tuple[dict, dict, dict]:
         for field in ship.get("hits", []):
             own_symbols[field] = "X"
 
+    # Der Schussverlauf ergänzt Fehlschüsse und liefert den Doppelring beim letzten Treffer.
     for field, result in state.get("shotsAtSelf", {}).items():
         if result in SHOT_SYMBOLS:
             own_symbols[field] = SHOT_SYMBOLS[result]

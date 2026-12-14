@@ -9,14 +9,16 @@ Flotte und alle Schüsse, nie die gegnerische Flotte. Weitere Clients schauen
 als Zuschauer zu. Nach dem Spielende können beide eine Revanche verlangen;
 der Server zählt die Siege.
 
-Benötigt wird nur Python **3.12 oder neuer** mit tkinter, keine weiteren Pakete.
+Voraussetzung ist Python **3.12 oder neuer** mit tkinter. Zusätzliche
+Python-Pakete sind nicht nötig. Die [Bildquellen](bilder/README.md) stehen
+im Verzeichnis `bilder/`.
 
 ## Schnellstart
 
 Im Projektordner drei Terminals öffnen und in dieser Reihenfolge starten.
 Fehlt dem installierten Python tkinter (`ModuleNotFoundError: _tkinter`),
-vorher in jedem Terminal die [virtuelle Umgebung](docs/guides/setup.md)
-aktivieren: `source .venv/bin/activate` (Windows: `.venv\Scripts\Activate.ps1`).
+eine Python-Installation mit Tcl/Tk verwenden. Die [Einrichtung](docs/guides/setup.md)
+beschreibt die Prüfung und die Befehle für Windows.
 
 ```bash
 python3 src/server.py
@@ -24,7 +26,8 @@ python3 src/client_gui.py 127.0.0.1 Alice
 python3 src/client_gui.py 127.0.0.1 Bob
 ```
 
-Ein vierter Client wird Zuschauer, auch während einer laufenden Partie:
+Ab dem dritten Client schauen weitere Personen zu. Der Einstieg ist auch
+während einer laufenden Partie möglich.
 
 ```bash
 python3 src/client_gui.py 127.0.0.1 Carla
@@ -60,9 +63,9 @@ virtuelle Umgebung und tkinter.
 | Revanche | Der Knopf «Revanche» ist erst nach dem Spielende bedienbar. Erst wenn beide ihn gedrückt haben, startet der Server eine neue Partie; es beginnt, wer zuletzt nicht begonnen hat. Der Punktestand steht oben rechts, etwa «Alice 2 : 1 Bob». |
 | Zuschauen | Ein Zuschauer sieht beide Schusslisten, aber keine Flotte. Seine Klicks lehnt der Server mit `SPECTATOR_ONLY` ab. |
 
-Jeder Zug ist nur ein Wunsch an den Server. Lehnt er ab (zum Beispiel
-ausser der Reihe oder auf ein schon beschossenes Feld), sieht nur der
-Absender die Meldung, und das Brett bleibt unverändert.
+Schüsse ausser der Reihe oder auf ein bereits beschossenes Feld lehnt
+der Server ab. Die Meldung erscheint beim Absender, das Brett bleibt
+unverändert.
 
 ## Aufbau
 
@@ -92,12 +95,26 @@ Absender die Meldung, und das Brett bleibt unverändert.
 - **Sperre.** Im Server liegen Prüfen, Ändern und Versenden in derselben
   Sperre, damit zwei gleichzeitige Züge sich nicht überholen.
 - **Robustheit.** Schliesst ein Spieler hart, erfährt es der andere
-  (`opponentLeft`) und der Server nimmt einen neuen Spieler an. Kaputtes
-  JSON und unbekannte Nachrichten werden abgelehnt, nicht abgestürzt.
+  (`opponentLeft`) und der Server nimmt einen neuen Spieler an. Der Server lehnt
+  ungültiges JSON und unbekannte Nachrichten ab und läuft weiter.
 
 Nachrichten, Pflichtfelder und Beispiele stehen in [PROTOKOLL.md](PROTOKOLL.md)
 (Version 0.8, maschinenlesbar in [protocol.json](docs/protocol/protocol.json)),
 die Spielregeln in [REGELN.md](REGELN.md).
+
+## Einen Schuss im Code verfolgen
+
+1. Das Zielfeld ruft `shoot()` in [client_gui.py](src/client_gui.py) auf.
+   Der Sendethread nimmt die Anfrage aus `outgoing`.
+2. [netz.py](src/netz.py) überträgt das JSON-Objekt als eine Zeile über TCP.
+3. In [server.py](src/server.py) bearbeitet `handle()` die Anfrage unter der
+   Spielsperre. `process()` kennt den Spielerplatz aus der Verbindung.
+4. In [spiel.py](src/spiel.py) prüft `check_shot()` Spielphase, Zugrecht,
+   Koordinate und Doppelschuss. `shoot()` trägt den Schuss ein und setzt
+   den nächsten Zug oder den Sieger.
+5. Der Server sendet `result` an den Schützen und danach jedem Client seinen
+   `state`. Im Fenster holt `_poll_messages()` die Meldungen aus `incoming`.
+   `draw_state()` zeichnet beide Bretter anhand des Serverzustands.
 
 ## Tests
 
@@ -185,4 +202,3 @@ Arbeitsdateien schliesst `.gitignore` aus.
 - Das Zuschauerfenster verwendet die Spielertexte des Clients (etwa «Verloren»); eine eigene Rollenanzeige fehlt.
 - Der Konsolenclient `src/play.py` kann keine Revanche verlangen; das geht nur im grafischen Client.
 - Die Verbindung ist unverschlüsseltes TCP ohne Anmeldung; gedacht für das lokale Netz.
-- Geprüft ist das Spiel lokal über `127.0.0.1`; ein Lauf über zwei getrennte Rechner ist nicht nachgewiesen.

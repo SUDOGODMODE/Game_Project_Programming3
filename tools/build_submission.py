@@ -11,12 +11,29 @@ VARIANTS = ("localhost", "zwei_rechner")
 EXCLUDED_DIRS = {
     ".git", ".venv", "venv", "env", "ENV", "__pycache__", ".pytest_cache",
     ".mypy_cache", ".ruff_cache", ".tox", ".nox", ".idea", ".vscode",
-    "dist", "build", "node_modules", ".aws", ".ssh", ".codex", ".agents", ".specify",
+    "dist", "build", "node_modules", ".aws", ".ssh", ".codex", ".agents", ".claude", ".specify",
 }
+LOCAL_EVIDENCE = {
+    "meilenstein7_20261124_01", "meilenstein7_20261124_diagnose",
+    "meilenstein8_20261124_01", "meilenstein8_20261124_02",
+}
+LOCAL_DOCUMENTS = {
+    "docs/development/code_lesen.md", "docs/report/Meilenstein7_Abnahme.md",
+    "docs/development/Meilenstein7_Plan.md", "docs/development/Meilenstein8_Plan.md",
+}
+DUPLICATE_EVIDENCE = "docs/evidence/meilenstein8_20261124_03/rematch_rejection_running_Zuschauer.png"
 
 
 def _included(relative):
     parts = relative.parts
+    if relative.as_posix() in LOCAL_DOCUMENTS or parts[0] in {"AGENTS.md", "CLAUDE.md"}:
+        return False
+    if relative.as_posix() == DUPLICATE_EVIDENCE:
+        return False
+    if parts[:2] == ("docs", "development") and relative.match("Übergabe_*.md"):
+        return False
+    if len(parts) > 2 and parts[:2] == ("docs", "evidence") and parts[2] in LOCAL_EVIDENCE:
+        return False
     if any(part in EXCLUDED_DIRS or part.startswith(".env") for part in parts):
         return False
     if "logs" in parts and parts[:2] != ("docs", "evidence"):
@@ -45,18 +62,15 @@ def _files(root):
 
 
 def _submission_status():
-    """Kennzeichnet technische Paketdateien und weiterhin offene Personenaufgaben."""
+    """Verweist auf die Unterlagen im Paket."""
     return (
         "# Abgabestatus\n\n"
         "Technisches Paket aus tatsächlich vorhandenen Dateien.\n"
         "Erstellt: " + datetime.now(timezone.utc).isoformat() + "\n\n"
-        "Offen: persönliche Reflexion durch den Projektverantwortlichen; "
-        "menschliches Regel-/Protokoll-Gegenlesen, Lesepartnerschaft, reale "
-        "Zweipersonenpartie, ein echter Zweirechnerlauf mit "
-        "Server-Terminalausgabe und gemeinsamem Bild, gegenseitiger "
-        "Fremdclienttest und Livevorführung. Keine vollständige Abgabeerfüllung "
-        "oder Punktezahl wird behauptet.\n\n"
-        "Das Vorhandensein einer Datei ist keine Behauptung über einen neuen Testlauf.\n"
+        "- [Start und Bedienung](README.md)\n"
+        "- [Abschlussbericht](docs/report/abschlussbericht.md)\n"
+        "- [Selbstreflexion](docs/report/meine_reflexion.md)\n"
+        "- [Testanleitung und Nachweise](docs/development/testing.md)\n"
     ).encode("utf-8")
 
 

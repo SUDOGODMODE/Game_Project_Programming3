@@ -1,14 +1,9 @@
 # Gemeinsame Einrichtung
 
 Benötigt werden Python **3.12 oder neuer** mit tkinter und eine grafische
-Sitzung. Es werden keine zusätzlichen Python-Pakete benötigt. Geprüft auf
-macOS mit Python 3.14.10 und Tk 9.1.
-Eine eigene Ausführung unter Python 3.12 oder auf Windows ist damit nicht belegt.
+Sitzung. Zusätzliche Python-Pakete sind nicht nötig.
 
-Alle Befehle im Projektordner ausführen. Die Bash-Beispiele verwenden
-unter macOS/Linux durchgehend `python3`. Nach Aktivierung der `.venv` zeigen
-`python` und `python3` hier beide auf Python 3.14.10 aus dieser Umgebung.
-Ohne aktivierte Umgebung ist auf diesem Mac nur `python3` verfügbar.
+Alle Befehle im Projektordner ausführen. Die Beispiele für macOS und Linux verwenden `python3`.
 
 Unter Windows PowerShell verwenden die entsprechenden Spiel-/Testbefehle
 nach Aktivierung der `.venv` normalerweise `python` statt `python3`.
@@ -83,9 +78,8 @@ Der Server nennt bei jedem Start einen neuen JSONL-Metadatenlogpfad unter
 
 Der localhost-Betrieb braucht nach der Einrichtung kein LAN. Für zwei
 Rechner muss der zweite Client die tatsächliche IPv4-Adresse von Rechner 1
-bekommen; `0.0.0.0` ist nur eine Server-Bindeadresse. Startanleitungen und
-lokale Tests belegen noch keinen echten Zweirechnerlauf mit Server-
-Terminalausgabe von zwei tatsächlich getrennten Rechnern.
+bekommen; `0.0.0.0` ist nur eine Server-Bindeadresse. Die [Startanleitung für zwei Rechner](../../varianten/zwei_rechner/START.md)
+enthält die Befehle für beide Geräte.
 
 ## Terminalwerkzeuge
 
@@ -108,7 +102,7 @@ für die Fehlersuche erhalten. q beendet den jeweiligen Konsolenclient.
 | Verbindung abgelehnt | Server läuft, richtige Adresse und gleicher Port? |
 | Server kann Port nicht belegen | Anderer Prozess belegt Port; auf beiden Seiten z.B. 5100 wählen. |
 | Kein Tk-Fenster / TclError | tkinter und grafische Sitzung mit `python3 -m tkinter` prüfen. |
-| Warten auf Gegner | Zweiten Client starten; ein dritter Spieler wird abgewiesen. |
+| Warten auf Gegner | Zweiten Client starten. Weitere Clients schauen zu. |
 | Flotte abgelehnt | Fünf verschiedene Typen, gültige Startfelder/Richtungen, keine Überlappung oder Randüberschreitung. |
 | Schuss abgelehnt | Platzierung abgeschlossen, eigener Zug und noch nicht beschossenes Feld? |
 | Gegner hat verlassen | Partie wurde zurückgesetzt; Ersatzspieler beginnt eine neue Partie. |

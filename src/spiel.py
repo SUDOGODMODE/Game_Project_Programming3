@@ -96,6 +96,7 @@ def validate_placement(ships) -> tuple[bool, str | None, str | None]:
     if sorted(seen_types) != sorted(sizes_by_type.keys()):
         return False, "INVALID_PLACEMENT", "Flotte stimmt nicht mit der vorgegebenen Zusammensetzung ueberein"
 
+    # Ein doppelt belegtes Feld kommt im Set nur einmal vor.
     if len(all_cells) != len(set(all_cells)):
         return False, "INVALID_PLACEMENT", "Schiffe ueberlappen sich"
 
@@ -186,6 +187,7 @@ class BattleshipGame:
         ok, code, message = validate_placement(placement)
         if not ok:
             raise RuleError(code, message)
+        # Erst die vollständig geprüfte Flotte übernehmen.
         player["ships"] = build_ships(placement)
         player["fleet_placed"] = True
         if all(entry["fleet_placed"] for entry in self.players.values()):
@@ -206,6 +208,7 @@ class BattleshipGame:
         cell = canonical_cell(field)
         if cell is None:
             return "CELL_OUT_OF_BOUNDS", f"{field} liegt ausserhalb des 10x10-Rasters"
+        # Normalisierung macht A1, a1 und A01 zum selben Ziel.
         if cell in player["shots_at_opponent"]:
             return "DUPLICATE_SHOT", f"auf {cell} wurde bereits geschossen"
         return None
@@ -219,6 +222,7 @@ class BattleshipGame:
         opponent = self.players[opponent_slot]
         result, sunk_type = apply_shot(opponent["ships"], cell)
         outcome = "sunk" if sunk_type else result
+        # Der Schussverlauf enthält auch Wasserfelder und dient der Prüfung auf Doppelschüsse.
         self.players[slot]["shots_at_opponent"][cell] = outcome
         if all_sunk(opponent["ships"]):
             self.phase = "finished"
@@ -226,16 +230,19 @@ class BattleshipGame:
             self.reason = "sunk"
             self.turn = None
         else:
+            # Auch nach einem Treffer wechselt der Zug, solange die Partie läuft.
             self.turn = opponent_slot
         return {"field": cell, "result": outcome, "sunk": sunk_type, "turn": self.turn}
 
     def state(self, slot: str) -> dict:
         """Eine unabhaengige Kopie der eigenen Sicht, ohne gegnerische Schiffe."""
         player = self._player(slot)
+        # Die gegnerischen Schüsse sind aus eigener Sicht die eingehenden Schüsse.
         opponent = self.players["B" if slot == "A" else "A"]
         return {
             "phase": self.phase,
             "turn": self.turn,
+            # Auch die Listen für Felder und Treffer gehören zur Kopie.
             "ownShips": deepcopy(player["ships"]),
             "shotsAtOpponent": dict(player["shots_at_opponent"]),
             "shotsAtSelf": dict(opponent["shots_at_opponent"]),

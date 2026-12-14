@@ -11,6 +11,7 @@ def random_placement(rng) -> list[dict]:
     """
     occupied = set()
     placement = []
+    # Für jedes Schiff alle passenden Positionen sammeln und eine davon auslosen.
     for ship in FLEET:
         candidates = []
         for letter in COLUMNS:

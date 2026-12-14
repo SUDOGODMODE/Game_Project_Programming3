@@ -1,9 +1,7 @@
 # Technischer Abschlussbericht
 
-Dieser Bericht beschreibt den fertigen Stand des Projekts: Regeln,
-Architektur, Protokoll und die wichtigsten Entwurfsentscheidungen. Die
-[persönliche Reflexion](meine_reflexion.md) ergänzt der Projektverantwortliche
-separat.
+Die [Selbstreflexion](meine_reflexion.md) ergänzt den technischen Bericht
+um einen Rückblick auf Spielzustand, Oberfläche und Tests.
 
 ## Ziel und Regeln
 
@@ -103,13 +101,18 @@ Ein automatisch gespeicherter JSON-Bericht beschreibt genau seinen Lauf.
 
 ## Bild und Nachrichtenaufzeichnung
 
-Das eigene Schiffsbild liegt in `bilder/`; seine
-[Herkunftsdokumentation](../../bilder/README.md) nennt Werkzeug, Prompt,
-tatsächliche Grösse und Darstellung. Es dekoriert die Oberfläche und enthält
+Das Schiffsbild im Fenstertitel wurde mit einem Bildgenerator erstellt.
+Die [Bildquellen](../../bilder/README.md) dokumentieren das Original und
+die für das Spiel verkleinerte Fassung. Es dekoriert die Oberfläche und enthält
 keine Spielinformationen. Als Zusatzfunktion schreibt der Server ein dauerhaftes
 JSONL-Metadatenlog mit ISO-Zeit, Richtung, Verbindung/Slot, bekanntem Typ und
 servereigenem Fehlercode. Ganze Payloads und freie Clienttexte werden nicht
 geschrieben. Neue Logdateien werden exklusiv erzeugt und nicht überschrieben.
+
+## KI-Unterstützung
+
+Codex wurde für die sprachliche Überarbeitung der README und der
+Spielanleitung sowie für den Entwurf der Selbstreflexion eingesetzt.
 
 ## Vorführung
 

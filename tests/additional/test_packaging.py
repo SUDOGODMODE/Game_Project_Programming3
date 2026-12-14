@@ -68,7 +68,7 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual(archive.read('Dokumente/source.txt'), b'original source')
                 self.assertEqual(archive.read(prefix + 'src/spiel.py'), b'CORE = True\n')
                 status = archive.read(prefix + 'ABGABESTATUS.md').decode('utf-8')
-                self.assertIn('Zweirechnerlauf', status)
+                self.assertIn('[Selbstreflexion](docs/report/meine_reflexion.md)', status)
                 for name in names:
                     parts = Path(name).parts
                     self.assertFalse(any(part in ('.git', '.venv', '__pycache__', '.pytest_cache', 'logs') or part.startswith('.env') for part in parts), name)

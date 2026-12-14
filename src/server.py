@@ -127,6 +127,7 @@ def start_rematch(game: dict) -> None:
     """
     game["rematch"].clear()
     players = game["players"]
+    # Der ganze Eintrag wechselt den Platz. Siege und Verbindung bleiben bei derselben Person.
     players["A"], players["B"] = players["B"], players["A"]
     for slot in SLOTS:
         players[slot]["connection"]["slot"] = slot
@@ -163,6 +164,7 @@ def process(message: dict, connection: dict, game: dict, sock) -> dict | None:
             core.start()
         return {"type": "welcome", "slot": slot, "player": name, "phase": core.phase}
 
+    # Der Platz kommt von der Verbindung. Ein JSON-Feld des Clients kann ihn nicht ändern.
     slot = connection["slot"]
     spectator = connection.get("spectator", False)
     if slot is None and not spectator and msg_type in ("place", "shoot", "getState", "leave", "rematch"):
@@ -200,10 +202,9 @@ def handle(message: dict, connection: dict, game: dict, sock) -> None:
     Nach dem letzten Schuss folgen auf result alle state und erst danach
     gameOver. Abgelehnte Aktionen erhalten nur ihre private Fehlerantwort.
     """
-    # Die Sperre schuetzt den gesamten Spielkern: pruefen, aendern und senden
-    # bleiben zusammen. Der Kern selbst kennt keine Threads oder Sperren.
-    # Kein freier Platz kann doppelt vergeben werden; welcome kommt
-    # immer vor dem gameStart fuer dieselbe Verbindung.
+    # Zwei Threads dürfen denselben Zug oder freien Platz nicht gleichzeitig prüfen.
+    # Der Versand bleibt in der Sperre, damit ein späterer Zug seinen Zustand nicht zuerst sendet.
+    # Ein langsamer Socket kann dadurch andere Anfragen verzögern.
     with game["lock"]:
         try:
             response = process(message, connection, game, sock)
@@ -282,6 +283,7 @@ def handle_connection(sock: socket.socket, address, game: dict) -> None:
     except (OSError, UnicodeError) as exc:
         print(f"Verbindung {address} beendet: {type(exc).__name__}", flush=True)
     finally:
+        # Bei leave, Verbindungsende und Socketfehler gilt dieselbe Freigabe.
         remove_player(connection, game)
         try:
             sock.shutdown(socket.SHUT_RDWR)

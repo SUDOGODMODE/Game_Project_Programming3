@@ -238,6 +238,7 @@ class BattleshipWindow:
                      font=(self.font, 9, "bold"), padx=2).grid(row=row, column=0, sticky="ns")
             for col, letter in enumerate(COLUMNS, 1):
                 field = f"{letter}{row}"
+                # cell=field merkt sich beim Erzeugen der Funktion das Feld dieses Buttons.
                 button = SeaCell(frame, field, command=None if own else lambda cell=field: self.shoot(cell))
                 button.grid(row=row, column=col, sticky="nsew")
                 buttons[field] = button
@@ -295,7 +296,7 @@ class BattleshipWindow:
         self._after_id = None
         if self.closed:
             return
-        # Alle aktuell eingetroffenen Meldungen in ihrer Reihenfolge anwenden.
+        # Tk ruft diese Methode im Hauptthread auf. get_nowait hält das Fenster bedienbar.
         while True:
             try:
                 message = self.incoming.get_nowait()
@@ -311,6 +312,7 @@ class BattleshipWindow:
         hits = {field for ship in state.get("ownShips", []) for field in ship.get("hits", [])}
         colors = {"": SEA, "S": SEA, "·": "#18394b", "X": "#493a3c", "#": "#573d3c"}
         phase = state.get("phase", "waiting")
+        # Auch leere Felder zeichnen, damit nach einer Revanche keine alten Treffer bleiben.
         for field, button in self.own_buttons.items():
             symbol = own_symbols.get(field, "")
             button.set_content(symbol, ship=segments.get(field), background=colors[symbol], state="disabled")
@@ -376,6 +378,7 @@ class BattleshipWindow:
         if kind == "state":
             self.draw_state(message)
         elif kind == "welcome":
+            # Nach dem Slottausch in der Revanche verwendet auch das Fenster den neuen Platz.
             self.slot = message["slot"]
             self.root.title(f"Schiffe versenken · {self.name} · Spieler {self.slot}")
             self.status_var.set(f"Willkommen, {self.name}. Spieler {self.slot}; warte auf Gegner.")

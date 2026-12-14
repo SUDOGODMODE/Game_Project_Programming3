@@ -66,6 +66,7 @@ def read_messages(sock) -> Iterator[dict]:
                 except json.JSONDecodeError:
                     yield {"type": "broken"}
                     continue
+                # Auch Listen und Zahlen sind gültiges JSON. Das Protokoll erwartet ein Objekt.
                 if not isinstance(parsed, dict):
                     yield {"type": "broken"}
                     continue

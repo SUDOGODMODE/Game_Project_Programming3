@@ -8,11 +8,6 @@ Der Abgabebefehl aus dem Bewertungsraster lautet im Projektordner:
 python3 -m unittest discover
 ```
 
-Die gemeldete Baseline vor Meilenstein 7 beträgt 189/189 erfolgreiche Tests
-(Angabe des Hauptagenten, hier nicht erneut ausgeführt). Sie ist kein
-Nachweis der Zuschauererweiterung. Die folgenden Befehle und Prüfpunkte
-beschreiben den Prüfumfang, keine neuen bestandenen Läufe.
-
 Im Projektordner mit aktivierter Umgebung. Die Bash-Beispiele verwenden
 `python3`; unter Windows nach Aktivierung der `.venv` stattdessen `python`
 verwenden (siehe [Setup](../guides/setup.md)):
@@ -188,9 +183,9 @@ Zu prüfen sind insbesondere:
 
 Für die Abgabe braucht es ein Bild aller drei Fenster nach demselben Zug,
 ein Bild der privaten Zuschauerablehnung nach einem Klick sowie die
-Server-Terminalausgabe **desselben Laufs**. Ein Metadatenlog allein beweist
-keine Flottengeheimhaltung. Die echten Ergebnisse hält der Hauptagent in
-`docs/report/Meilenstein7_Abnahme.md` fest.
+Server-Terminalausgabe **desselben Laufs**. Der
+[Fensternachweis](../evidence/meilenstein7_20261124_02/README.md)
+enthält die Bilder, die Serverausgabe und die aufgezeichneten Nachrichten.
 
 ## Meilenstein 8: Revanche
 

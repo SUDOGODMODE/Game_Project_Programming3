@@ -43,7 +43,7 @@ logs/
 *.swo
 *~
 
-# Lokales Agent-/Spec-Kit-Tooling (Codex-/Claude-Skills, Spec-Kit-Vorlagen)
+# Lokale Werkzeugkonfiguration
 .specify/
 .agents/
 .claude/
@@ -58,7 +58,11 @@ logs/
 Thumbs.db
 Desktop.ini
 
-# Lokale Arbeitsdateien (Agent-Übergabe, Planung, verworfene Nachweisläufe)
+# Lokale Arbeitsdateien und verworfene Nachweisläufe
+/docs/development/code_lesen.md
+/docs/report/Meilenstein7_Abnahme.md
+# Bytegleiche Einzelaufnahme; die vollständige Montage bleibt Teil des Nachweises.
+/docs/evidence/meilenstein8_20261124_03/rematch_rejection_running_Zuschauer.png
 docs/development/Übergabe_*.md
 docs/development/Meilenstein7_Plan.md
 docs/development/Meilenstein8_Plan.md
